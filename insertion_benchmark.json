@@ -1,0 +1,11 @@
+{
+  "total_events_inserted": 100000,
+  "total_time_seconds": 4.32,
+  "events_per_second": 23153.68,
+  "batch_size": 1000,
+  "num_batches": 100,
+  "num_threads": 10,
+  "avg_batch_time": 2.286,
+  "min_batch_time": 0.387,
+  "max_batch_time": 4.314
+}

@@ -1,0 +1,20 @@
+{
+  "state_events": {
+    "event_type": "state_events",
+    "total_events_inserted": 1000,
+    "total_time_seconds": 0.08,
+    "events_per_second": 12696.82,
+    "batch_size": 100,
+    "num_batches": 10,
+    "num_threads": 5
+  },
+  "counter_events": {
+    "event_type": "counter_events",
+    "total_events_inserted": 82500,
+    "total_time_seconds": 5.81,
+    "events_per_second": 14204.57,
+    "batch_size": 100,
+    "num_batches": 825,
+    "num_threads": 5
+  }
+}

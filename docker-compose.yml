@@ -1,0 +1,33 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.7
+    container_name: clickhouse
+    environment:
+      CLICKHOUSE_DB=default
+      CLICKHOUSE_USER=default
+      CLICKHOUSE_PASSWORD=mysecret
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ./clickhouse_data:/var/lib/clickhouse
+
+  client:
+    image: clickhouse/clickhouse-client:latest
+    container_name: clickhouse-client
+    depends_on:
+      - clickhouse
+    entrypoint:
+      - clickhouse-client
+      - --host=clickhouse
+
+  tabix:
+    image: spoonest/clickhouse-tabix-web-client:stable
+    container_name: clickhouse-tabix
+    platform: linux/amd64   # required for Apple Silicon
+    ports:
+      - "8080:80"
+    depends_on:
+      - clickhouse
+    environment: { }
